@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escapada a Murcia · Guía de Fin de Semana</title>
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --surface: #ffffff;
+      --surface-alt: #f4ece0;
+      --navy: #1f334a;
+      --burgundy: #7c1d26;
+      --gold: #b88b3f;
+      --gold-light: #e5d2ad;
+      --text: #2f2419;
+      --muted: #6e5f4f;
+      --border: #e3d6be;
+      --shadow: 0 8px 24px rgba(31, 51, 74, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #1f334a 0%, #2c4766 60%, #7c1d26 100%);
+      color: #fffaf0;
+      padding: 3.2rem 1.5rem 2.6rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(229, 210, 173, 0.6);
+      color: #f6e7c8;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p.subtitle {
+      font-size: 1.05rem;
+      color: #f2e8d5;
+      max-width: 680px;
+      margin: 0 auto 1.6rem;
+    }
+
+    .trip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .meta-pill strong {
+      color: #f6d591;
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 252, 246, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      text-align: center;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      display: inline-block;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.85rem;
+      margin: 0 0.15rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Main container */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 3.5rem;
+    }
+
+    section {
+      margin-bottom: 2.6rem;
+      scroll-margin-top: 70px;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin: 0 0 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      font-size: 0.97rem;
+    }
+
+    .divider {
+      height: 3px;
+      width: 60px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Timeline / Day Cards */
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .day-header {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .day-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0;
+      font-size: 1.28rem;
+      color: var(--burgundy);
+    }
+
+    .day-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline {
+      padding: 1.2rem 1.35rem;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .slot:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .slot-time {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 0.1rem;
+    }
+
+    .slot-body strong {
+      color: var(--navy);
+      font-size: 1.01rem;
+    }
+
+    .slot-body p {
+      margin: 0.2rem 0 0;
+      color: #463a2f;
+      font-size: 0.94rem;
+    }
+
+    .tip {
+      display: inline-block;
+      margin-top: 0.4rem;
+      background: #fdf6e7;
+      border-left: 3px solid var(--gold);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.86rem;
+      color: #5c4520;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Grid cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 14px rgba(31, 51, 74, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0 0 0.7rem;
+      font-size: 0.93rem;
+      color: #463a2f;
+    }
+
+    .pill-small {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: #f8e8ea;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+
+    .pill-blue {
+      color: #1f334a;
+      background: #e7eef5;
+    }
+
+    .pill-gold {
+      color: #6b4e19;
+      background: #f8edd5;
+    }
+
+    .map-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      width: fit-content;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .map-link:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Callout box */
+    .callout {
+      background: #fffdf8;
+      border: 1px solid var(--gold-light);
+      border-left: 5px solid var(--burgundy);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    /* Checklist */
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      box-shadow: 0 4px 14px rgba(31, 51, 74, 0.05);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #f0e8da;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--burgundy);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      .slot-time {
+        color: var(--gold);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Guía Interactiva de Fin de Semana</div>
+    <h1>Escapada a Murcia</h1>
+    <p class="subtitle">Itinerario completo en coche desde Sevilla, con paradas en ruta, visitas imprescindibles, gastronomía típica y escapadas cercanas.</p>
+    <div class="trip-meta">
+      <div class="meta-pill"><strong>📅 Duración:</strong> 3 días (Día 1 – Día 3)</div>
+      <div class="meta-pill"><strong>🏨 Alojamiento:</strong> Zona Centro</div>
+      <div class="meta-pill"><strong>🚗 Ruta:</strong> Sevilla → Murcia (~5h 45m / 530 km)</div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#ruta">Paradas en Ruta</a>
+    <a href="#itinerario">Itinerario Día a Día</a>
+    <a href="#comer">Dónde Comer</a>
+    <a href="#alrededores">Alrededores</a>
+    <a href="#consejos">Consejos y Checklist</a>
+  </nav>
+
+  <main>
+
+    <!-- PARADAS EN RUTA -->
+    <section id="ruta">
+      <h2 class="section-title">🚗 Paradas Recomendadas en Ruta (Sevilla ↔ Murcia)</h2>
+      <div class="divider"></div>
+      <p class="section-desc">El trayecto por la A-92 dura unas <strong>5 horas y 45 minutos</strong> sin paradas. Como Murcia centro se recorre cómodamente, parar a la ida o a la vuelta hace el viaje mucho más ameno:</p>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="pill-small pill-gold">A medio camino (~3h de Sevilla)</span>
+            <h3>Granada</h3>
+            <p>La parada clásica y perfecta para comer o estirar las piernas. Aunque no dé tiempo a la Alhambra, un paseo por el <strong>Albaicín</strong>, el Mirador de San Nicolás o tomar unas tapas por el centro merece totalmente la pena.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Granada" target="_blank" rel="noopener">Ver en Google Maps →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-blue">A 1h 15m de Sevilla</span>
+            <h3>Osuna o Antequera</h3>
+            <p>Ideales para parar a desayunar a media mañana en el viaje de ida o merendar a la vuelta. <strong>Osuna</strong> destaca por sus palacios barrocos y su colegiata; <strong>Antequera</strong> por su casco histórico y su alcazaba.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Osuna+Sevilla" target="_blank" rel="noopener">Ver en Google Maps →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small">A solo 50 min de Murcia</span>
+            <h3>Lorca y su Castillo</h3>
+            <p>Muy buena opción para parar el Día 1 por la tarde antes de llegar o el Día 3 de regreso. Su casco viejo es Conjunto Histórico Artístico y su enorme <strong>Castillo de Lorca</strong> domina toda la ciudad.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Castillo+de+Lorca" target="_blank" rel="noopener">Ver en Google Maps →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section id="itinerario">
+      <h2 class="section-title">🗓️ Itinerario Día a Día</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Al alojarse en el corazón de la ciudad, se puede dejar el coche aparcado y recorrer todo el centro histórico a pie con total comodidad.</p>
+
+      <!-- DÍA 1 -->
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Día 1</h3>
+          <span class="day-tag">Llegada y primer contacto</span>
+        </div>
+        <div class="timeline">
+          <div class="slot">
+            <div class="slot-time">Mañana</div>
+            <div class="slot-body">
+              <strong>Salida en coche desde Sevilla</strong>
+              <p>Salida tranquila por la A-92 dirección Murcia. Recomendación: parada corta en Osuna/Antequera para el café y parada para comer en <strong>Granada</strong> o en ruta.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Tarde (17:00)</div>
+            <div class="slot-body">
+              <strong>Llegada y check-in en el hotel</strong>
+              <p>Dejar las maletas, descansar un rato del viaje y prepararse para salir a pasear por el centro al caer la tarde.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Atardecer</div>
+            <div class="slot-body">
+              <strong>Paseo por el Puente de los Peligros (Puente Viejo) y Río Segura</strong>
+              <p>Caminar hacia el puente más antiguo de la ciudad (siglo XVIII), con su hornacina de la Virgen de los Peligros, y disfrutar de las vistas al atardecer.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Noche</div>
+            <div class="slot-body">
+              <strong>Primer tapeo en la Plaza de las Flores</strong>
+              <p>Ambiente buenísimo para inaugurar el viaje. Pedir una <em>marinera</em>, un <em>matrimonio</em>, unos <em>michirones</em>, unos <em>caballitos</em> y, de postre, unos <em>paparajotes</em> (la hoja de limonero no se come).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÍA 2 -->
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Día 2</h3>
+          <span class="day-tag">Murcia imprescindible</span>
+        </div>
+        <div class="timeline">
+          <div class="slot">
+            <div class="slot-time">09:30</div>
+            <div class="slot-body">
+              <strong>Desayuno y Mercado de Verónicas</strong>
+              <p>Empezar el día con un café y un pastel de carne típico (por ejemplo en Confitería Zaher o similar) y dar una vuelta por el mercado de abastos para ver el producto de la huerta murciana.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">10:30</div>
+            <div class="slot-body">
+              <strong>Catedral de Santa María y Plaza del Cardenal Belluga</strong>
+              <p>El gran icono de la ciudad. Merece la pena fijarse en su fachada barroca y su impresionante torre. Después, sentarse en una terraza de la plaza a disfrutar del ambiente.</p>
+              <span class="tip">Horario habitual: martes a sábado de 10:00 a 17:30 h · domingos y festivos de 10:00 a 13:00 h.</span>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">12:00</div>
+            <div class="slot-body">
+              <strong>Real Casino de Murcia</strong>
+              <p>A pocos metros de la Catedral. No hay que perderse su espectacular biblioteca, el patio árabe, el salón de baile y el tocador de señoras. Una auténtica joya por dentro.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">14:00</div>
+            <div class="slot-body">
+              <strong>Comida especial en Murcia</strong>
+              <p>Buen momento para una comida reposada en <strong>La Pequeña Taberna</strong> (recomendable reservar), <strong>Bodegón Los Toneles</strong> o <strong>Los Navarros</strong>.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">17:00</div>
+            <div class="slot-body">
+              <strong>Museo de Santa Clara y Museo Salzillo</strong>
+              <p>El Museo de Santa Clara es un antiguo monasterio con un claustro precioso. Si apetece arte barroco, acercarse también al <strong>Museo Salzillo</strong> para ver los pasos de Semana Santa y su famoso belén.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">19:00</div>
+            <div class="slot-body">
+              <strong>Teatro Romea y Plaza de Santo Domingo</strong>
+              <p>Paseo tranquilo por dos de los rincones más emblemáticos de Murcia, perfectos para tomar algo antes de cenar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÍA 3 -->
+      <div class="day-card">
+        <div class="day-header">
+          <h3>Día 3</h3>
+          <span class="day-tag">Vistas panorámicas y regreso</span>
+        </div>
+        <div class="timeline">
+          <div class="slot">
+            <div class="slot-time">10:00</div>
+            <div class="slot-body">
+              <strong>Check-out y subida al Santuario de la Fuensanta</strong>
+              <p>Con el coche ya cargado, subir en unos 15 minutos al Santuario de la Virgen de la Fuensanta (tiene aparcamiento gratuito). Las vistas panorámicas de toda la ciudad y la huerta son espectaculares.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">11:30</div>
+            <div class="slot-body">
+              <strong>Opcional antes de volver (si se va con tiempo)</strong>
+              <p>Si apetece alargar un poco la mañana, se puede ir a <strong>Cartagena</strong> (a ~45 min, ver Teatro Romano y puerto) o parar en el <strong>Castillo de Lorca</strong> ya de camino a Sevilla.</p>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="slot-time">Tarde</div>
+            <div class="slot-body">
+              <strong>Almuerzo y viaje de vuelta a Sevilla</strong>
+              <p>Regreso por la A-92 con parada libre para estirar las piernas o merendar en Granada o Antequera.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÓNDE COMER -->
+    <section id="comer">
+      <h2 class="section-title">🍷 Dónde Comer y Tapear en Murcia</h2>
+      <div class="divider"></div>
+      <div class="callout">
+        <strong>Imprescindibles murcianos para pedir:</strong> Marinera (ensaladilla con anchoa sobre rosquilla), Matrimonio (anchoa y boquerón), Michirones (habas guisadas), Caballitos (gambas rebozadas), Pastel de carne y, de postre, <strong>Paparajotes</strong> (recordar: <em>¡la hoja de limonero no se come!</em>).
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="pill-small">Clásico · Reservar</span>
+            <h3>La Pequeña Taberna</h3>
+            <p>Muy buena opción para comer bien sentado y con calma. Producto de primera y cocina tradicional murciana.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=La+Pequena+Taberna+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-gold">Gastronómico · Más caro</span>
+            <h3>Restaurante Salzillo</h3>
+            <p>Una apuesta más elegante si apetece darse un capricho especial durante el fin de semana.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Salzillo+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-blue">Tradicional</span>
+            <h3>Bodegón Los Toneles</h3>
+            <p>Sitio fantástico y muy típico murciano, ideal para probar raciones, embutidos y platos de la tierra.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bodegon+Los+Toneles+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-blue">Tradicional</span>
+            <h3>Los Zagales</h3>
+            <p>Un clásico muy conocido en el centro de Murcia con ambiente cercano y buen tapeo.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Los+Zagales+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-blue">Tradicional</span>
+            <h3>Los Navarros</h3>
+            <p>Otra parada imprescindible de cocina casera y producto local en un ambiente muy auténtico.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Los+Navarros+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small">Zona de tapeo</span>
+            <h3>Plaza de las Flores</h3>
+            <p>El mejor punto para ir de bar en bar al sol. Cerca también están <em>El Parlamento Andaluz</em> y <em>La Tapería</em>.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+las+Flores+Murcia" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALREDEDORES -->
+    <section id="alrededores">
+      <h2 class="section-title">🗺️ Alrededores (si sobra tiempo)</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Al llevar coche, hay varias excursiones cortas muy recomendables a menos de una hora de Murcia capital:</p>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="pill-small pill-blue">A 45 min en coche</span>
+            <h3>Cartagena</h3>
+            <p>Ciudad con más de 2.000 años de historia. Imprescindible el <strong>Teatro Romano</strong>, un paseo por el puerto y subir al Castillo de la Concepción.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Teatro+Romano+Cartagena" target="_blank" rel="noopener">Ver en Maps →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-gold">A 35–45 min en coche</span>
+            <h3>Valle de Ricote y Archena</h3>
+            <p>Pueblos con encanto entre palmeras y huerta junto al río Segura (Blanca, Ojós, Ulea). Muy cerca está el famoso <strong>Balneario de Archena</strong>.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Valle+de+Ricote+Murcia" target="_blank" rel="noopener">Ver en Maps →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small">A 15 min del centro</span>
+            <h3>Castillo de Monteagudo</h3>
+            <p>Una imponente fortaleza sobre una peña rocosa coronada por la figura del Cristo. Se ve precioso desde la carretera o subiendo a sus miradores.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Castillo+de+Monteagudo+Murcia" target="_blank" rel="noopener">Ver en Maps →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="pill-small pill-gold">A 55 min en coche</span>
+            <h3>Caravaca de la Cruz</h3>
+            <p>Una de las ciudades santas del cristianismo, con un bonito casco antiguo, su castillo y la Basílica de la Vera Cruz.</p>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Caravaca+de+la+Cruz+Murcia" target="_blank" rel="noopener">Ver en Maps →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSEJOS Y CHECKLIST -->
+    <section id="consejos">
+      <h2 class="section-title">✅ Checklist antes de salir</h2>
+      <div class="divider"></div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox" /> Confirmar reserva en <strong>La Pequeña Taberna</strong> (o el restaurante elegido para el Día 2).</label>
+        <label class="check-item"><input type="checkbox" /> Consultar con el hotel el <strong>parking concertado</strong> o cercano en el centro.</label>
+        <label class="check-item"><input type="checkbox" /> Llevar calzado cómodo para pasear todo el Día 2 por el centro peatonal.</label>
+        <label class="check-item"><input type="checkbox" /> Gafas de sol y una chaqueta ligera para el atardecer.</label>
+        <label class="check-item"><input type="checkbox" /> Guardar hueco en el estómago para los <strong>paparajotes</strong> y la marinera.</label>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Guía de viaje · ¡A disfrutar de Murcia!
+  </footer>
+
+</body>
+</html>
